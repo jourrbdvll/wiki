@@ -1,0 +1,15 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}Edit {{ title }}{% endblock %}
+
+{% block body %}
+    <h1>Edit {{ title }}</h1>
+    <form class="entry-form" action="{% url 'edit' title=title %}" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label class="sr-only" for="content">Markdown content</label>
+            <textarea id="content" name="content" rows="16" required>{{ content }}</textarea>
+        </div>
+        <button class="button" type="submit">Save changes</button>
+    </form>
+{% endblock %}

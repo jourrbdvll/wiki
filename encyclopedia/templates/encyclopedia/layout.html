@@ -1,0 +1,38 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}{% endblock %} — Wiki</title>
+        <link href="{% static 'encyclopedia/styles.css' %}" rel="stylesheet">
+    </head>
+    <body>
+        <header class="site-header">
+            <a class="wordmark" href="{% url 'index' %}">Wiki</a>
+            <span class="tagline">The free encyclopedia</span>
+        </header>
+        <div class="site-layout">
+            <aside class="sidebar" aria-label="Wiki navigation">
+                <h2>Navigation</h2>
+                <form action="{% url 'search' %}" method="get">
+                    <label class="sr-only" for="search-input">Search encyclopedia</label>
+                    <input class="search" id="search-input" type="search" name="q" placeholder="Search Wiki" value="{{ request.GET.q|default:'' }}">
+                </form>
+                <nav>
+                    <a href="{% url 'index' %}">Main page</a>
+                    <a href="{% url 'new_page' %}">Create new page</a>
+                    <a href="{% url 'random_page' %}">Random page</a>
+                </nav>
+                {% block nav %}
+                {% endblock %}
+            </aside>
+            <main class="main">
+                {% block body %}
+                {% endblock %}
+            </main>
+        </div>
+    </body>
+</html>
